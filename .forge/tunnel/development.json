@@ -1,0 +1,11 @@
+{
+  "sessionId": "116367ff-104e-44d8-9e74-d72d6b0042b6",
+  "pid": 5888,
+  "status": "running",
+  "appId": "ari:cloud:ecosystem::app/98d65773-0957-4b77-bea9-76ea33fae8e3",
+  "environment": "development",
+  "directory": "/Users/kartik/Desktop/Dev_Context",
+  "startedAt": "2026-12-18T04:27:35.898Z",
+  "logFile": "/Users/kartik/Desktop/Dev_Context/.forge/tunnel/development.jsonl",
+  "localPort": 49362
+}

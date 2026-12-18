@@ -1,0 +1,71 @@
+/* Atlassian design tokens (--ds-*) with dark fallbacks for local dev. */
+:root {
+  --dc-bg: var(--ds-surface, #1d2125);
+  --dc-card: var(--ds-surface-raised, #22272b);
+  --dc-border: var(--ds-border, #a6c5e229);
+  --dc-text: var(--ds-text, #b6c2cf);
+  --dc-text-strong: var(--ds-text, #dee4ea);
+  --dc-subtle: var(--ds-text-subtle, #9fadbc);
+  --dc-subtlest: var(--ds-text-subtlest, #8c9bab);
+  --dc-accent: var(--ds-text-brand, #579dff);
+  --dc-good: var(--ds-text-success, #7ee2b8);
+  --dc-warn: var(--ds-text-warning, #f5cd47);
+  --dc-bad: var(--ds-text-danger, #fd9891);
+  --dc-neutral-bg: var(--ds-background-neutral, #a1bdd914);
+  --dc-radius: 8px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--dc-bg); color: var(--dc-text);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+.dc-app { padding: 4px 2px 12px; }
+.dc-stack { display: flex; flex-direction: column; gap: 10px; }
+
+.dc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.dc-brand { display: flex; gap: 8px; align-items: center; font-weight: 600; color: var(--dc-text-strong); }
+.dc-logo { color: var(--dc-accent); }
+.dc-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--dc-subtlest); }
+.dc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dc-subtlest); }
+.dc-status.is-on .dc-dot { background: var(--dc-good); }
+
+.dc-card { background: var(--dc-card); border: 1px solid var(--dc-border); border-radius: var(--dc-radius); padding: 12px 14px; }
+.dc-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dc-label { margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--dc-subtle); }
+.dc-title { margin: 6px 0 4px; font-size: 16px; font-weight: 600; color: var(--dc-text-strong); }
+.dc-meta { margin: 0; font-size: 12px; color: var(--dc-subtlest); }
+.dc-key { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--dc-accent); }
+.dc-count { font-size: 12px; color: var(--dc-subtlest); }
+
+.dc-pill { font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: var(--dc-neutral-bg); }
+.dc-pill.is-indeterminate { color: var(--dc-accent); }
+.dc-pill.is-done { color: var(--dc-good); }
+
+.dc-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.dc-tag { font-size: 11px; padding: 2px 6px; border-radius: 3px; background: var(--dc-neutral-bg); color: var(--dc-subtle); }
+.dc-tag.is-component { color: var(--dc-accent); }
+
+.dc-score { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.is-good.dc-score { color: var(--dc-good); } .is-warn.dc-score { color: var(--dc-warn); } .is-bad.dc-score { color: var(--dc-bad); }
+.dc-bar { height: 4px; border-radius: 2px; background: var(--dc-neutral-bg); margin: 8px 0 10px; overflow: hidden; }
+.dc-bar-fill { height: 100%; transition: width .4s ease; }
+.dc-bar-fill.is-good { background: var(--dc-good); } .dc-bar-fill.is-warn { background: var(--dc-warn); } .dc-bar-fill.is-bad { background: var(--dc-bad); }
+.dc-checks { list-style: none; margin: 0; padding: 0; font-size: 13px; display: grid; gap: 3px; }
+.dc-checks .is-pass span { color: var(--dc-good); }
+.dc-checks .is-miss { color: var(--dc-subtlest); }
+
+.dc-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.dc-link { all: unset; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+.dc-link:hover .dc-link-summary { text-decoration: underline; }
+.dc-link:focus-visible { outline: 2px solid var(--dc-accent); outline-offset: 2px; border-radius: 2px; }
+.dc-link-summary { color: var(--dc-text-strong); }
+.dc-relation { display: block; font-size: 12px; color: var(--dc-subtlest); margin-top: 1px; }
+.dc-empty { margin: 8px 0 0; font-size: 13px; color: var(--dc-subtlest); }
+
+.dc-error p { margin: 8px 0 10px; }
+.dc-button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 3px; border: 1px solid var(--dc-border);
+  background: var(--dc-neutral-bg); color: var(--dc-text-strong); cursor: pointer; }
+
+.dc-skeleton { border-radius: var(--dc-radius); background: var(--dc-neutral-bg); animation: dc-pulse 1.2s ease-in-out infinite; }
+@keyframes dc-pulse { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .dc-skeleton, .dc-bar-fill { animation: none; transition: none; } }

@@ -1,0 +1,5 @@
+node_modules/
+static/devcontext-ui/build/
+.DS_Store
+.env
+*.log

@@ -1,0 +1,7 @@
+{"timestamp":"2026-12-18T04:27:35.903Z","level":"info","source":"tunnel","message":"Tunnel redirects requests you make to your local machine. This occurs for any Atlassian site where your app is installed in the specific development environment. You will not see requests from other users."}
+{"timestamp":"2026-12-18T04:27:35.903Z","level":"info","source":"tunnel","message":"Press Ctrl+C to cancel."}
+{"timestamp":"2026-12-18T04:27:40.257Z","level":"info","source":"tunnel","message":"=== Running forge lint..."}
+{"timestamp":"2026-12-18T04:27:41.894Z","level":"info","source":"tunnel","message":"No issues found."}
+{"timestamp":"2026-12-18T04:27:41.894Z","level":"info","source":"tunnel","message":"=== Bundling code..."}
+{"timestamp":"2026-12-18T04:27:42.337Z","level":"info","source":"tunnel","message":"✔ Functions bundled."}
+{"timestamp":"2026-12-18T04:27:43.393Z","level":"info","source":"tunnel","message":"Listening for requests on local port 49362..."}
