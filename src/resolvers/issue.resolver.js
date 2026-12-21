@@ -1,17 +1,21 @@
 import { getIssueOverview } from '../services/issue.service';
+import { JiraError } from '../integrations/jira.client';
 import { ok, fail } from '../utils/response.utils';
 
 export function registerIssueResolvers(resolver) {
-  resolver.define('getIssueContext', async ({ payload, context }) => {
-    // Prefer the issue the panel is rendered on; the payload key is a fallback.
-    const issueKey = context?.extension?.issue?.key || payload?.issueKey;
-    if (!issueKey) return fail('NO_ISSUE', 'No Jira issue in context.');
+  resolver.define('getIssueContext', async ({ context }) => {
+    const issue = context?.extension?.issue;
+    const id = issue?.id ?? issue?.key;
+    if (typeof id !== 'string' || !/^(?:[1-9]\d*|[A-Z][A-Z0-9_]*-[1-9]\d*)$/i.test(id)) {
+      return fail('NO_ISSUE', 'Open a Jira issue to see its context.');
+    }
 
     try {
-      return ok(await getIssueOverview(issueKey));
-    } catch (err) {
-      console.error('getIssueContext failed', issueKey, err);
-      return fail(err.code || 'JIRA_ERROR', err.message);
+      return ok(await getIssueOverview(id));
+    } catch (error) {
+      const code = error instanceof JiraError ? error.code : 'JIRA_ERROR';
+      console.warn('getIssueContext failed', code);
+      return fail(code, 'Unable to load issue context.');
     }
   });
 }

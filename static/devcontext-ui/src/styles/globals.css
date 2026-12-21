@@ -69,3 +69,9 @@ html, body { margin: 0; background: var(--dc-bg); color: var(--dc-text);
 .dc-skeleton { border-radius: var(--dc-radius); background: var(--dc-neutral-bg); animation: dc-pulse 1.2s ease-in-out infinite; }
 @keyframes dc-pulse { 50% { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .dc-skeleton, .dc-bar-fill { animation: none; transition: none; } }
+
+.dc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.dc-header { flex-wrap: wrap; gap: 8px; }
+.dc-app { overflow-wrap: anywhere; }
+.dc-link { max-width: 100%; }
+.dc-list { grid-template-columns: minmax(0, 1fr); }

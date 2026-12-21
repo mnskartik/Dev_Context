@@ -10,7 +10,7 @@ export default function ContextScore({ score, checks }) {
       <ul className="dc-checks">
         {checks.map((c) => (
           <li key={c.id} className={c.passed ? 'is-pass' : 'is-miss'}>
-            <span aria-hidden>{c.passed ? '✓' : '○'}</span> {c.label}
+            <span aria-hidden>{c.passed ? '✓' : '○'}</span> <span className="dc-sr">{c.passed ? 'Passed' : 'Missing'}. </span>{c.label}
           </li>
         ))}
       </ul>

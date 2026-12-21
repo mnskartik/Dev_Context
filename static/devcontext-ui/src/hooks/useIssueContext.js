@@ -1,21 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
-import { getCurrentIssueKey, getIssueContext } from '../services/forge.service';
+import { useEffect, useState } from 'react';
+import { getIssueContext } from '../services/forge.service';
 
 export function useIssueContext() {
-  const [state, setState] = useState({ status: 'loading', data: null, error: null });
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState({ status: 'loading' });
 
-  const load = useCallback(async () => {
-    setState({ status: 'loading', data: null, error: null });
-    try {
-      const key = await getCurrentIssueKey();
-      const data = await getIssueContext(key);
-      setState({ status: 'ready', data, error: null });
-    } catch (error) {
-      setState({ status: 'error', data: null, error });
-    }
-  }, []);
+  useEffect(() => {
+    let active = true;
+    setState({ status: 'loading' });
+    getIssueContext().then(
+      data => { if (active) setState({ status: 'ready', data }); },
+      error => { if (active) setState({ status: 'error', error }); },
+    );
+    return () => { active = false; };
+  }, [attempt]);
 
-  useEffect(() => { load(); }, [load]);
-
-  return { ...state, reload: load };
+  return { ...state, reload: () => setAttempt(value => value + 1) };
 }

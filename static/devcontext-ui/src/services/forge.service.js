@@ -1,16 +1,20 @@
-import { invoke, view } from '@forge/bridge';
+import { invoke } from '@forge/bridge';
 
-export async function getCurrentIssueKey() {
-  const ctx = await view.getContext();
-  return ctx?.extension?.issue?.key;
-}
-
-export async function getIssueContext(issueKey) {
-  const res = await invoke('getIssueContext', { issueKey });
-  if (!res?.success) {
-    const err = new Error(res?.error?.message || 'Unknown error');
-    err.code = res?.error?.code;
-    throw err;
+export async function getIssueContext() {
+  let timer;
+  try {
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(Object.assign(new Error(), { code: 'TIMEOUT' })), 15000);
+    });
+    const result = await Promise.race([invoke('getIssueContext'), deadline]);
+    const data = result?.data;
+    if (!result?.success || !data?.issue?.key || !Array.isArray(data.issue.labels)
+      || !Array.isArray(data.issue.components) || !Array.isArray(data.links)
+      || !Array.isArray(data.completeness?.checks)) {
+      throw Object.assign(new Error('Issue context unavailable'), { code: result?.error?.code });
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
   }
-  return res.data;
 }

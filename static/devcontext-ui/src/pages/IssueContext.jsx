@@ -11,7 +11,7 @@ export default function IssueContext() {
 
   return (
     <main className="dc-app">
-      <Header connected={status === 'ready'} />
+      <Header status={status} onRefresh={reload} />
       {status === 'loading' && <LoadingState />}
       {status === 'error' && <ErrorState error={error} onRetry={reload} />}
       {status === 'ready' && (

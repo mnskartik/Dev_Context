@@ -2,23 +2,23 @@ import api, { route } from '@forge/api';
 
 const ISSUE_FIELDS = [
   'summary', 'description', 'status', 'issuetype', 'priority', 'labels',
-  'components', 'assignee', 'reporter', 'project', 'created', 'updated', 'issuelinks',
+  'components', 'assignee', 'issuelinks',
 ].join(',');
 
-class JiraError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.code = status === 404 ? 'NOT_FOUND' : status === 403 ? 'FORBIDDEN' : 'JIRA_ERROR';
+export class JiraError extends Error {
+  constructor(status) {
+    super('Jira request failed');
+    this.code = new Map([
+      [401, 'UNAUTHORIZED'], [403, 'FORBIDDEN'], [404, 'NOT_FOUND'], [429, 'RATE_LIMITED'],
+    ]).get(status) || 'JIRA_ERROR';
   }
 }
 
-async function requestJson(path) {
-  // asUser: the current user's Jira permissions always apply.
-  const res = await api.asUser().requestJira(path, { headers: { Accept: 'application/json' } });
-  if (!res.ok) throw new JiraError(res.status, `Jira request failed (${res.status})`);
-  return res.json();
-}
-
-export function fetchIssue(issueKey) {
-  return requestJson(route`/rest/api/3/issue/${issueKey}?fields=${ISSUE_FIELDS}`);
+export async function fetchIssue(id) {
+  const response = await api.asUser().requestJira(
+    route`/rest/api/3/issue/${id}?fields=${ISSUE_FIELDS}`,
+    { headers: { Accept: 'application/json' } },
+  );
+  if (!response.ok) throw new JiraError(response.status);
+  return response.json();
 }

@@ -3,3 +3,7 @@ static/devcontext-ui/build/
 .DS_Store
 .env
 *.log
+.forge/
+security-audit-artifacts/
+coverage/
+.env.*

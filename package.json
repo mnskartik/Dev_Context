@@ -4,14 +4,19 @@
   "private": true,
   "description": "DevContext: engineering knowledge assistant for Jira and Confluence (Atlassian Forge)",
   "scripts": {
-    "ui:install": "npm --prefix static/devcontext-ui install",
+    "ui:install": "npm --prefix static/devcontext-ui ci",
     "ui:build": "npm --prefix static/devcontext-ui run build",
     "ui:dev": "npm --prefix static/devcontext-ui run dev",
     "lint": "forge lint",
-    "deploy": "npm run ui:build && forge deploy -e development"
+    "deploy": "npm run check && npm run lint && forge deploy -e development",
+    "test": "vitest run",
+    "check": "npm test && npm run ui:build"
   },
   "dependencies": {
-    "@forge/api": "^5.0.0",
+    "@forge/api": "^8.6.1",
     "@forge/resolver": "^1.6.0"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.12"
   }
 }

@@ -1,0 +1,24 @@
+name: Verify DevContext
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            static/devcontext-ui/package-lock.json
+      - run: npm ci
+      - run: npm run ui:install
+      - run: npm run check
+      - run: npm audit --audit-level=moderate
+      - run: npm --prefix static/devcontext-ui audit --audit-level=moderate
